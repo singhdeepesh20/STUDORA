@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -20 440 540" width="440" height="540">
+<!-- STUDORA hand-drawn reel · original illustration · hand-with-marker -->
+<g>
+    <g>
+      <path d="M-7 18 L0 0 L7 18 Z" fill="#1E2320"></path>
+      <rect x="-11" y="16" width="22" height="20" rx="3" fill="#0E1512"></rect>
+      <rect x="-15" y="34" width="30" height="230" rx="8" fill="#174D35" stroke="#1E2320" stroke-width="4"></rect>
+      <rect x="-15" y="34" width="30" height="16" fill="#20C982"></rect>
+      <path d="M-34 92 C-46 112 -46 150 -30 168 C-10 186 30 188 52 172 C70 160 74 132 66 112 C60 96 44 84 26 86 C16 87 8 92 2 100 C-6 88 -22 84 -34 92 Z" fill="#F3D9C4" stroke="#1E2320" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M-30 126 C-14 122 6 126 18 136" fill="none" stroke="#1E2320" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M-28 148 C-12 146 8 150 24 160" fill="none" stroke="#1E2320" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M30 96 C44 70 62 64 74 70 C82 76 78 92 66 106" fill="#F3D9C4" stroke="#1E2320" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M-30 168 C-20 230 20 290 90 330 L170 250 C120 220 80 190 64 160" fill="#F3D9C4" stroke="#1E2320" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M78 318 L160 238 L330 410 L250 490 Z" fill="#E9F5ED" stroke="#1E2320" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+      <path d="M96 336 L176 256" stroke="#1E2320" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"></path>
+    </g></g>
+</svg>
