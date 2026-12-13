@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>STUDORA film compositor</title>
+<style>
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+  :root { --forest: #174D35; --mint: #20C982; --soft: #E9F5ED; --bg: #F7F9F7; --ink: #17231C; --muted: #5B6B62; }
+  html, body { margin: 0; background: var(--bg); overflow: hidden; }
+  body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'ss01', 'cv11'; }
+  #stage { position: relative; overflow: hidden; background: var(--bg); }
+  .abs { position: absolute; }
+  /* soft vignette + paper light, very subtle */
+  #light { inset: 0; background: radial-gradient(120% 80% at 50% 0%, #fff 0%, rgba(255,255,255,0) 60%), radial-gradient(90% 70% at 50% 110%, rgba(23,77,53,.06), rgba(23,77,53,0) 70%); }
+  .shot { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .window { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 2px 6px rgba(23,35,28,.06), 0 30px 80px -20px rgba(23,35,28,.28), 0 0 0 1px rgba(23,35,28,.08); }
+  .bar { height: 34px; background: #F1F4F2; border-bottom: 1px solid rgba(23,35,28,.07); display: flex; align-items: center; gap: 8px; padding-left: 16px; }
+  .bar i { width: 11px; height: 11px; border-radius: 50%; background: #D5DCD8; display: block; }
+  .phone { border-radius: 74px; background: #0E1512; padding: 14px; box-shadow: 0 2px 6px rgba(23,35,28,.1), 0 40px 90px -20px rgba(23,35,28,.35); }
+  .phone .screen { border-radius: 60px; overflow: hidden; position: relative; background: #fff; }
+  .phone .island { position: absolute; top: 14px; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #0E1512; z-index: 3; }
+  canvas { display: block; }
+  .layer { position: absolute; left: 0; }
+  .cursor { position: absolute; width: 26px; height: 26px; margin: -3px 0 0 -4px; z-index: 5; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+  .ring { position: absolute; border-radius: 50%; border: 2px solid var(--mint); z-index: 4; pointer-events: none; }
+  .touch { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: rgba(23,35,28,.18); border: 2px solid rgba(255,255,255,.9); z-index: 5; }
+  #capFade { left: 0; right: 0; top: 0; pointer-events: none; }
+  .cap { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; letter-spacing: -0.032em; line-height: 1.08; white-space: nowrap; }
+  .cap .w { display: inline-block; }
+  .sub { position: absolute; left: 0; right: 0; text-align: center; font-weight: 450; color: var(--muted); letter-spacing: -0.01em; }
+  .chip { position: absolute; padding: 0.42em 0.9em; border-radius: 999px; background: #fff; border: 1px solid rgba(23,35,28,.09); box-shadow: 0 8px 24px -12px rgba(23,35,28,.25); font-weight: 520; color: var(--ink); white-space: nowrap; letter-spacing: -0.01em; }
+  .chip b { display: inline-block; width: .5em; height: .5em; border-radius: 50%; margin-right: .5em; vertical-align: .08em; }
+  #endcard { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .word { font-weight: 640; letter-spacing: 0.24em; color: var(--ink); }
+  .tag { font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+  .fine { color: var(--muted); font-weight: 480; letter-spacing: 0.02em; }
+  .dot { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: #B7C3BC; vertical-align: middle; margin: 0 .8em; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="film.js"></script>
+</body>
+</html>
