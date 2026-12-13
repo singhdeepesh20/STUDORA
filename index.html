@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#174D35" />
+    <meta name="description" content="STUDORA — Your Life, In Sync. A free, private workspace for your studies, tasks, habits and goals." />
+    <title>STUDORA — Your Life, In Sync</title>
+    <script>
+      /* Apply the saved theme before first paint (no flash). Mirrors applyTheme() in src/store/prefs.ts. */
+      (function () {
+        var LIGHT = ['forest', 'paper', 'arctic', 'lavender', 'sunset', 'mono', 'coquette', 'cloudnine', 'sugarpop', 'bloom', 'champagne', 'starlight', 'peach', 'cherry'], DARK = ['midnight', 'aurora', 'obsidian', 'emerald'];
+        var ACCENT = { forest: 'forest', ocean: 'arctic', indigo: 'lavender', plum: 'lavender', amber: 'sunset', graphite: 'mono' };
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem('studyline:prefs') || '{}') || {}; } catch (e) {}
+        var mode = p.theme === 'light' || p.theme === 'dark' ? p.theme : 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var lt = LIGHT.indexOf(p.lightTheme) >= 0 ? p.lightTheme : (ACCENT[p.accent] || 'forest');
+        var dt = DARK.indexOf(p.darkTheme) >= 0 ? p.darkTheme : 'emerald';
+        var r = document.documentElement;
+        r.setAttribute('data-theme', dark ? dt : lt);
+        if (dark) r.classList.add('dark');
+        r.setAttribute('data-density', p.density === 'compact' ? 'compact' : 'comfortable');
+        r.setAttribute('data-radius', p.radius === 'soft' || p.radius === 'sharp' ? p.radius : 'balanced');
+        r.setAttribute('data-effects', p.effects === 'reduced' ? 'reduced' : 'subtle');
+        r.setAttribute('data-motion', p.motion === 'reduced' || p.motion === 'off' ? p.motion : 'full');
+        var bg = p.background === 'texture' ? 'paper' : p.background;
+        r.setAttribute('data-bg', ['paper', 'grain', 'theme'].indexOf(bg) >= 0 ? bg : 'none');
+        r.setAttribute('data-intensity', ['minimal', 'expressive'].indexOf(p.intensity) >= 0 ? p.intensity : 'balanced');
+        if (p.accentLevel === 'soft' || p.accentLevel === 'bold') r.setAttribute('data-accent-level', p.accentLevel);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
